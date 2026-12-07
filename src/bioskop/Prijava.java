@@ -24,6 +24,12 @@ public final class Prijava extends JPanel {
         forma.add(ime);
         forma.add(new JLabel("Lozinka"));
         forma.add(lozinka);
+        char znakZaSkrivanje = lozinka.getEchoChar();
+        JCheckBox vidljiva = new JCheckBox("Prikaži lozinku");
+        vidljiva.setOpaque(false);
+        vidljiva.addActionListener(e ->
+            lozinka.setEchoChar(vidljiva.isSelected() ? (char) 0 : znakZaSkrivanje));
+        forma.add(vidljiva);
         JButton ulaz = new JButton("Prijavi se");
         ulaz.setBackground(Izgled.BORDO);
         ulaz.setForeground(Color.WHITE);
