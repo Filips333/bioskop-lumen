@@ -99,6 +99,16 @@ public final class Blagajna {
     public List<Projekcija> getProgram() { return program; }
     public List<Karta> getKarte() { return karte; }
 
+    public long ukupnaVrednostRezervacija(Projekcija projekcija) {
+        long ukupno = 0;
+        for (Karta karta : karte) {
+            if (karta.getProjekcija().getId() == projekcija.getId()) {
+                ukupno += karta.izracunajCenu();
+            }
+        }
+        return ukupno;
+    }
+
     public boolean zauzeto(Projekcija p, int sediste) {
         for (Karta karta : karte) {
             if (karta.getProjekcija().getId() == p.getId() && karta.getSediste() == sediste) return true;

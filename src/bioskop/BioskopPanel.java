@@ -200,7 +200,13 @@ public final class BioskopPanel extends JPanel {
     private void osvezi() {
         Projekcija p = projekcija();
         int zauzeta = 0;
-        podnaslov.setText(p == null ? "Nema projekcija. Dodajte termin u Administraciji." : p.getZanr() + "   ·   Sala 1   ·   Osnovna cena " + p.getCena() + " RSD");
+        if (p == null) {
+            podnaslov.setText("Nema projekcija. Dodajte termin u Administraciji.");
+        } else {
+            long vrednost = blagajna.ukupnaVrednostRezervacija(p);
+            podnaslov.setText(p.getZanr() + "   ·   Sala 1   ·   Osnovna cena: " + p.getCena()
+                + " RSD   ·   Vrednost rezervacija: " + vrednost + " RSD");
+        }
         for (int i = 0; i < sedista.size(); i++) {
             JButton dugme = sedista.get(i);
             boolean zauzeto = p != null && blagajna.zauzeto(p, i);
