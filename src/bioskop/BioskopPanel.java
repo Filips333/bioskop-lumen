@@ -25,6 +25,7 @@ public final class BioskopPanel extends JPanel {
     private final JLabel podnaslov = new JLabel();
     private final JLabel racun = new JLabel();
     private final JLabel poruka = new JLabel("Izaberite projekciju i sedišta.");
+    private final JButton ponisti = new JButton("Poništi izbor");
     private final JButton potvrdi = new JButton("Rezerviši");
     private final DefaultTableModel model = new DefaultTableModel(
         new String[]{"Kupac", "Projekcija", "Sedište", "Karta", "Cena (RSD)"}, 0) {
@@ -133,6 +134,12 @@ public final class BioskopPanel extends JPanel {
         potvrdi.setBackground(Izgled.BORDO);
         potvrdi.setForeground(Color.WHITE);
         forma.add(potvrdi);
+        ponisti.addActionListener(e -> {
+            izbor.clear();
+            osvezi();
+            poruka.setText("Izbor sedišta je poništen.");
+        });
+        forma.add(ponisti);
         JPanel desno = new JPanel(new BorderLayout());
         desno.setBackground(Color.WHITE);
         desno.setBorder(BorderFactory.createCompoundBorder(
@@ -213,6 +220,7 @@ public final class BioskopPanel extends JPanel {
         brojKarata.setText("Broj izabranih mesta: " + izbor.size());
         racun.setText("Ukupno: " + (izbor.size() * cena) + " RSD");
         potvrdi.setEnabled(!izbor.isEmpty());
+        ponisti.setEnabled(!izbor.isEmpty());
     }
 
     private void rezervisi() {
